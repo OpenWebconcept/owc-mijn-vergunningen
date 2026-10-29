@@ -1,0 +1,6 @@
+@import '@gemeente-denhaag/card-group/dist/index.css';
+@import '@nl-design-system-candidate/paragraph-css/dist/paragraph.css';
+
+.owc-mv-notice {
+	font-style: italic;
+}
