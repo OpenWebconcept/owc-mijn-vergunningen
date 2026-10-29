@@ -1,0 +1,29 @@
+<?php
+/**
+ * @license MIT
+ *
+ * Modified by plugin on 30-October-2026 using {@see https://github.com/BrianHenryIE/strauss}.
+ */
+
+declare(strict_types=1);
+
+namespace OWC\MijnVergunningen\Vendor_Prefixed\DI\Definition\Source;
+
+use OWC\MijnVergunningen\Vendor_Prefixed\DI\Definition\Exception\InvalidDefinition;
+use OWC\MijnVergunningen\Vendor_Prefixed\DI\Definition\ObjectDefinition;
+
+/**
+ * Implementation used when autowiring is completely disabled.
+ *
+ * @author Matthieu Napoli <matthieu@mnapoli.fr>
+ */
+class NoAutowiring implements Autowiring
+{
+    public function autowire(string $name, ?ObjectDefinition $definition = null) : ?ObjectDefinition
+    {
+        throw new InvalidDefinition(sprintf(
+            'Cannot autowire entry "%s" because autowiring is disabled',
+            $name
+        ));
+    }
+}

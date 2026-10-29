@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "owc-mijn-vergunningen/mijn-vergunningen",
+	"version": "0.1.0",
+	"title": "OWC Mijn Vergunningen",
+	"description": "Toont de vergunningsaanvragen van de ingelogde inwoner.",
+	"icon": "list-view",
+	"attributes": {
+		"client": { "type": "string", "default": "" },
+		"showTabs": { "type": "boolean", "default": true },
+		"perPage": { "type": "number", "default": 20 }
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "owc-mijn-vergunningen",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewStyle": "file:./view.css",
+	"viewScript": "file:./view.js"
+}

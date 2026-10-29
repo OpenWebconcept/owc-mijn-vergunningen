@@ -1,0 +1,26 @@
+{
+	"name": "plugin-owc-mijn-vergunningen",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Blocks of the OWC Mijn Vergunningen plugin",
+	"scripts": {
+		"start": "wp-scripts start --webpack-src-dir=resources/blocks",
+		"build": "wp-scripts build --webpack-src-dir=resources/blocks"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OpenWebconcept/plugin-owc-mijn-vergunningen.git"
+	},
+	"license": "EUPL-1.2",
+	"dependencies": {
+		"@gemeente-denhaag/card": "^5.0.1",
+		"@gemeente-denhaag/card-group": "^2.0.3",
+		"@gemeente-denhaag/process-steps": "^4.2.2",
+		"@gemeente-denhaag/tab": "^3.0.0",
+		"@nl-design-system-candidate/heading-css": "^1.1.1",
+		"@nl-design-system-candidate/paragraph-css": "^2.1.1"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^31.8.0"
+	}
+}

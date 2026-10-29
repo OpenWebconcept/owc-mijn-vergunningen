@@ -1,0 +1,8 @@
+# Files
+.DS_Store
+.phpcs.cache
+owc-mijn-vergunningen-log*.json
+
+# Folders
+node_modules
+vendor
