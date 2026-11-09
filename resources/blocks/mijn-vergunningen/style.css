@@ -4,3 +4,22 @@
 .owc-mv-notice {
 	font-style: italic;
 }
+
+.denhaag-card-group .denhaag-case-card:not(.denhaag-case-card--archived) {
+	/* Folder back: the dark strip visible above the card body. */
+	--denhaag-case-card-background-color: #2e6b3f;
+	/* Folder front: the card body itself. */
+	--denhaag-case-card-background-background-color: #d9ede0;
+	--denhaag-case-card-background-hover-background-color: #cde5d5;
+	--denhaag-case-card-paper-color: #ffffff;
+	--denhaag-case-card-title-color: #1f2a22;
+	--denhaag-case-card-title-font-size: 1.125rem;
+	--denhaag-case-card-title-font-weight: 700;
+	--denhaag-case-card-title-line-height: 1.4;
+	--denhaag-case-card-subtitle-color: #3a4a3e;
+	--denhaag-case-card-context-color: #3a4a3e;
+	--denhaag-case-card-action-color: #2e6b3f;
+	--denhaag-case-card-action-active-color: #1f4d2c;
+
+	border: 1px solid #8fbf9e;
+}
