@@ -23,6 +23,7 @@ use DateTimeImmutable;
 use OWC\Centric\Entities\Advies;
 use OWC\Centric\Entities\Zaak;
 use OWC\MijnVergunningen\Phases\PhaseSet;
+use OWC\MijnVergunningen\Phases\StatusPhaseMapper;
 
 /**
  * Turns a zaak into sections of rows for the detail page:
@@ -100,7 +101,7 @@ class FieldVisibility
 		);
 
 		$sections = array(
-			$this->section( 'aanvraag', __( 'Gegevens aanvraag', 'owc-mijn-vergunningen' ), $this->aanvraag_rows( $zaak ) ),
+			$this->section( 'aanvraag', __( 'Gegevens aanvraag', 'owc-mijn-vergunningen' ), $this->aanvraag_rows( $zaak, $today ) ),
 			$this->section( 'termijnen', __( 'Opschorting en verlenging', 'owc-mijn-vergunningen' ), $this->termijn_rows( $zaak, $today ) ),
 			$this->section( 'toetsen', __( 'Toetsen', 'owc-mijn-vergunningen' ), array(), $zaak->adviezen(), 'adviezen' ),
 			$this->section( 'publicaties', __( 'Publicaties', 'owc-mijn-vergunningen' ), $this->publicatie_rows( $zaak ) ),
@@ -142,7 +143,7 @@ class FieldVisibility
 		return false !== filter_var( $url, FILTER_VALIDATE_URL ) && in_array( $scheme, array( 'http', 'https' ), true ) ? $url : '';
 	}
 
-	protected function aanvraag_rows( Zaak $zaak ): array
+	protected function aanvraag_rows( Zaak $zaak, DateTimeImmutable $today ): array
 	{
 		return array(
 			$this->text_row( $zaak, 'Zaaknr', __( 'Zaaknummer', 'owc-mijn-vergunningen' ) ),
@@ -159,8 +160,27 @@ class FieldVisibility
 			$this->date_row( $zaak, 'Startdatum', __( 'Datum aanvraag', 'owc-mijn-vergunningen' ) ),
 			$this->date_row( $zaak, 'Verzenddatum_Ontvangstbevestiging', __( 'Ontvangstbevestiging verstuurd', 'owc-mijn-vergunningen' ) ),
 			$this->text_row( $zaak, 'Actuele_Status', __( 'Status', 'owc-mijn-vergunningen' ), 'status' ),
-			$this->date_row( $zaak, 'Einddatum', __( 'Afgerond op', 'owc-mijn-vergunningen' ) ),
+			$this->einddatum_row( $zaak, $today ),
 		);
+	}
+
+	/**
+	 * The Einddatum can be a planned date. It is only the date the zaak was afgerond once the zaak is
+	 * in that phase, and a planned date in the future is not relevant anymore by then.
+	 */
+	protected function einddatum_row( Zaak $zaak, DateTimeImmutable $today ): ?array
+	{
+		if ( ! ( new StatusPhaseMapper() )->is_completed( $zaak, $today ) ) {
+			return $this->date_row( $zaak, 'Einddatum', __( 'Verwachte einddatum', 'owc-mijn-vergunningen' ) );
+		}
+
+		$end = $zaak->getValue( 'Einddatum' );
+
+		if ( $end instanceof DateTimeImmutable && $end->format( 'Y-m-d' ) > $today->format( 'Y-m-d' ) ) {
+			return null;
+		}
+
+		return $this->date_row( $zaak, 'Einddatum', __( 'Afgerond op', 'owc-mijn-vergunningen' ) );
 	}
 
 	protected function termijn_rows( Zaak $zaak, DateTimeImmutable $today ): array

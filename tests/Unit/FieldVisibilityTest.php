@@ -67,6 +67,20 @@ it( 'hides the procedure, publications and objection fields for a conceptverzoek
 		->and( section_rows( $sections, 'aanvraag' ) )->not->toHaveKey( 'Procedure' );
 } );
 
+it( 'only labels the einddatum as afgerond when the zaak is afgerond', function ( array $data, array $expected ) use ( $today ) {
+	$rows = section_rows( ( new FieldVisibility() )->sections( new Zaak( $data ), $today ), 'aanvraag' );
+
+	expect( array_values( array_intersect( array_keys( $rows ), array( 'Afgerond op', 'Verwachte einddatum' ) ) ) )->toBe( $expected );
+} )->with(
+	array(
+		'future'                => array( array( 'Einddatum' => '2025-08-02' ), array( 'Verwachte einddatum' ) ),
+		'past without decision' => array( array( 'Einddatum' => '2025-07-31' ), array( 'Verwachte einddatum' ) ),
+		'past with decision'    => array( array( 'Einddatum' => '2025-07-31', 'Resultaatdatum' => '2025-06-01' ), array( 'Afgerond op' ) ),
+		'final status'          => array( array( 'Einddatum' => '2025-08-01', 'Actuele_Status' => 'Afgehandeld' ), array( 'Afgerond op' ) ),
+		'final status, future'  => array( array( 'Einddatum' => '2025-08-02', 'Actuele_Status' => 'Ingetrokken' ), array() ),
+	)
+);
+
 it( 'shows a warning while a verlenging applies', function () use ( $today ) {
 	$zaak = fixture_zaak( '2025OPA045703' ); // Verlenging AWB from 21 July until 1 September 2025.
 	$rows = section_rows( ( new FieldVisibility() )->sections( $zaak, $today ), 'termijnen' );

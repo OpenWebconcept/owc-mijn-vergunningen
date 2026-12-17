@@ -62,19 +62,14 @@ class Vergunning extends Block
 
 		$progress = ( new StatusPhaseMapper() )->map( $zaak );
 
-		if ( $progress->has_unknown_status() ) {
-			LoggerService::log_once_per_day(
-				'warning',
-				sprintf( 'Unknown CLO status "%s", the phase is derived from the dates. Add it to the "owcmv::phases/status-map" filter.', $progress->status )
-			);
-		}
+		$this->log_unmapped_status( $progress );
 
 		return owc_mijn_vergunningen_render_view(
 			'owc-vergunning',
 			array(
 				'zaak'            => $zaak,
 				'steps'           => $this->map_steps( $progress ),
-				'unknown_status'  => $progress->has_unknown_status() ? $progress->status : '',
+				'status'          => $progress->status,
 				'sections'        => ContainerResolver::make()->get( FieldVisibility::class )->sections( $zaak ),
 				'data_age_notice' => $this->data_age_notice(),
 			)
@@ -91,6 +86,28 @@ class Vergunning extends Block
 			array(
 				'title'       => __( 'Detailpagina van een vergunningsaanvraag', 'owc-mijn-vergunningen' ),
 				'description' => __( 'Toont de voortgang en details van een vergunningsaanvraag.', 'owc-mijn-vergunningen' ),
+			)
+		);
+	}
+
+	/**
+	 * Logs every status that is not in the exact map, so the map can be completed from practice.
+	 */
+	protected function log_unmapped_status( PhaseProgress $progress ): void
+	{
+		if ( ! $progress->has_unmapped_status() ) {
+			return;
+		}
+
+		$by_keyword = PhaseProgress::SOURCE_KEYWORD === $progress->source;
+
+		LoggerService::log_once_per_day(
+			$by_keyword ? 'info' : 'warning',
+			sprintf(
+				'Unmapped CLO status "%s", phase "%s" is derived from %s. Add it to the "owcmv::phases/status-map" filter.',
+				$progress->status,
+				$progress->current_key,
+				$by_keyword ? 'a keyword' : 'the dates'
 			)
 		);
 	}

@@ -37,7 +37,14 @@ npm install && npm run build
 | Bezwaartermijn      |                |
 | Afgerond            | Afgerond       |
 
-Statuses are not a fixed list: they follow the CLO configuration. `Actuele_Status` is mapped to a phase with keywords (`StatusPhaseMapper::DEFAULT_KEYWORDS`). For a status that isn't mapped, the phase is derived from the dates, the status is shown literally and logged once a day. Add the exact mapping with a filter:
+Statuses are not a fixed list: they follow the CLO configuration. The phase of an aanvraag is determined in this order:
+
+1. An exact match of `Actuele_Status` in the status map. By default this only contains the final statuses (`StatusPhaseMapper::DEFAULT_STATUS_MAP`).
+2. Afgerond, when both the `Resultaatdatum` and the `Einddatum` have passed and the bezwaartermijn is over. An `Einddatum` by itself is no proof, because it can be a planned date.
+3. Keywords in the status (`StatusPhaseMapper::DEFAULT_KEYWORDS`). Keywords never select Afgerond, and only select Bezwaartermijn when there is a decision.
+4. The other dates.
+
+The phase can be an estimate, so the status is always shown literally above the phases. Every status without an exact match is logged once a day. Add the exact mapping with a filter:
 
 ```php
 add_filter('owcmv::phases/status-map', fn () => [
@@ -51,7 +58,7 @@ add_filter('owcmv::phases/status-map', fn () => [
 | Hook | Description |
 | ---- | ----------- |
 | `owcmv::phases/status-map` | Exact mapping of (lowercase) statuses to phase keys. |
-| `owcmv::phases/status-keywords` | Keywords per phase key, checked in order. |
+| `owcmv::phases/status-keywords` | Keywords per phase key, checked in order. Keywords for `afgerond` are ignored. |
 | `owcmv::phases/is-conceptverzoek` | Whether a zaak is a conceptverzoek (default: the zaaktype contains "concept"). |
 | `owcmv::presenter/hidden-fields` | Fields of the view that are not shown for a zaak. |
 | `owcmv::view/template-paths` | Paths of the Blade views, to override templates. |
