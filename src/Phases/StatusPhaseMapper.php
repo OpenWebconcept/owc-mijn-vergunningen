@@ -83,10 +83,13 @@ class StatusPhaseMapper
 				$state = PhaseProgress::NOT_CHECKED;
 			}
 
+			// The Einddatum can be set before the zaak has ended, so only show it once it has.
+			$hide_date = PhaseDefinition::AFGEROND === $definition->key && ! $is_completed;
+
 			$steps[] = array(
 				'definition' => $definition,
 				'state'      => $state,
-				'date'       => $this->date( $zaak, $definition->date_field ),
+				'date'       => $hide_date ? null : $this->date( $zaak, $definition->date_field ),
 			);
 		}
 

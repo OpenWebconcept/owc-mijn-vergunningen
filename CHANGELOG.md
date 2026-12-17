@@ -5,6 +5,7 @@
 ### Fixed
 
 - An aanvraag with an Einddatum in the future is no longer shown as afgerond. Requires the matching fix in owc/centric-api.
+- The Afgerond phase no longer shows a date while the aanvraag is still in an earlier phase.
 
 ## [0.1.0] - 2026-12-17
 

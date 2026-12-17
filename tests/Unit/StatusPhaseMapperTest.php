@@ -98,3 +98,17 @@ it( 'shows the deadline of the bezwaartermijn as its date', function () use ( $t
 		->and( $step['date']->format( 'Y-m-d' ) )->toBe( '2025-08-01' )
 		->and( $step['state'] )->toBe( 'current' );
 } );
+
+it( 'only gives the afgerond phase a date once the zaak is afgerond', function ( string $status, string $end, ?string $expected ) use ( $today ) {
+	$zaak     = new Zaak( array( 'Zaaktype' => 'Omgevingsvergunning', 'Actuele_Status' => $status, 'Einddatum' => $end ) );
+	$progress = ( new StatusPhaseMapper() )->map( $zaak, $today );
+	$step     = array_values( array_filter( $progress->steps, fn ( $step ) => 'afgerond' === $step['definition']->key ) )[0];
+
+	expect( $step['date']?->format( 'Y-m-d' ) )->toBe( $expected );
+} )->with(
+	array(
+		'ontwerpbesluit, future einddatum' => array( 'Ontwerpbesluit ter inzage', '2025-09-01', null ),
+		'ontwerpbesluit, past einddatum'   => array( 'Ontwerpbesluit ter inzage', '2025-06-01', null ),
+		'afgehandeld'                      => array( 'Afgehandeld', '2025-06-01', '2025-06-01' ),
+	)
+);
