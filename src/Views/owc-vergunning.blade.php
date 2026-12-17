@@ -17,9 +17,9 @@
 	<section class="owc-mv-section owc-mv-section--voortgang" aria-labelledby="owc-mv-section-voortgang">
 		<h2 class="nl-heading nl-heading--level-2" id="owc-mv-section-voortgang">{{ __('Voortgang', 'owc-mijn-vergunningen') }}</h2>
 
-		@if ($unknown_status !== '')
-			{{-- Statuses follow the CLO configuration: a status that is not mapped to a phase is shown as-is. --}}
-			<p class="nl-paragraph owc-mv-status">{{ __('Huidige status:', 'owc-mijn-vergunningen') }} <strong>{{ $unknown_status }}</strong></p>
+		@if ($status !== '')
+			{{-- The phase can be an estimate, so the status from CLO is always shown as-is. --}}
+			<p class="nl-paragraph owc-mv-status">{{ __('Huidige status:', 'owc-mijn-vergunningen') }} <strong>{{ $status }}</strong></p>
 		@endif
 
 		@include('partials.nlds.denhaag.status', ['steps' => $steps])

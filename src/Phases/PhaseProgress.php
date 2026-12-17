@@ -33,24 +33,31 @@ final class PhaseProgress
 	public const NOT_CHECKED = 'not-checked';
 
 	/**
+	 * How the current phase was determined.
+	 */
+	public const SOURCE_STATUS_MAP = 'status-map';
+	public const SOURCE_KEYWORD    = 'keyword';
+	public const SOURCE_DATES      = 'dates';
+
+	/**
 	 * @param array<int, array{definition: PhaseDefinition, state: string, date: ?DateTimeImmutable}> $steps
-	 * @param string                                                                                  $current_key       Key of the current phase.
-	 * @param bool                                                                                    $matched_by_status Whether the current phase is derived from Actuele_Status, or from the dates.
-	 * @param string                                                                                  $status            Actuele_Status, as received.
+	 * @param string                                                                                  $current_key Key of the current phase.
+	 * @param string                                                                                  $source      One of the SOURCE_ constants.
+	 * @param string                                                                                  $status      Actuele_Status, as received.
 	 */
 	public function __construct(
 		public readonly array $steps,
 		public readonly string $current_key,
-		public readonly bool $matched_by_status,
+		public readonly string $source,
 		public readonly string $status
 	) {
 	}
 
 	/**
-	 * Whether the status is not (yet) mapped to a phase. Such a status is shown literally and logged.
+	 * Whether the status is not in the exact map, so the phase is an estimate. Such a status is logged.
 	 */
-	public function has_unknown_status(): bool
+	public function has_unmapped_status(): bool
 	{
-		return '' !== $this->status && ! $this->matched_by_status;
+		return '' !== $this->status && self::SOURCE_STATUS_MAP !== $this->source;
 	}
 }

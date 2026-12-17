@@ -31,6 +31,11 @@ use OWC\Centric\Support\Collection;
  */
 class VergunningenService
 {
+	/**
+	 * The overview also needs the dates that determine whether a zaak is afgerond.
+	 */
+	protected const OVERVIEW_FIELDS = array( ...Zaak::OVERVIEW_FIELDS, 'Resultaatdatum', 'Einddatum_bezwaartermijn' );
+
 	protected VergunningRepository $repository;
 
 	public function __construct( protected Client $client, protected ZakenCache $cache )
@@ -46,7 +51,7 @@ class VergunningenService
 		$rows = $this->cache->get( $this->client->getName(), $bsn, 'overview' );
 
 		if ( null === $rows ) {
-			$zaken = $this->repository->forBsn( $bsn );
+			$zaken = $this->client->zaakoverview()->forBsn( $bsn, self::OVERVIEW_FIELDS );
 			$this->cache->set( $this->client->getName(), $bsn, 'overview', $this->to_rows( $zaken->all() ) );
 
 			return $zaken;

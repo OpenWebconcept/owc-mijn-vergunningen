@@ -84,3 +84,11 @@ it( 'caches a missing zaak as well', function () {
 		->and( $service->find( '900251682', 'X' ) )->toBeNull()
 		->and( $requests )->toHaveCount( 1 );
 } );
+
+it( 'requests the dates that determine whether a zaak is afgerond', function () {
+	$requests = array();
+
+	( new VergunningenService( fake_client( $requests, array() ), new ZakenCache( 0 ) ) )->for_bsn( '900251682' );
+
+	expect( rawurldecode( $requests[0] ) )->toContain( 'Actuele_Status' )->toContain( 'Resultaatdatum' )->toContain( 'Einddatum_bezwaartermijn' );
+} );

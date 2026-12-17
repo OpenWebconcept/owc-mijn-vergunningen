@@ -67,15 +67,17 @@ it( 'hides the procedure, publications and objection fields for a conceptverzoek
 		->and( section_rows( $sections, 'aanvraag' ) )->not->toHaveKey( 'Procedure' );
 } );
 
-it( 'only labels the einddatum as afgerond once it has been reached', function ( string $end, string $label, string $other ) use ( $today ) {
-	$rows = section_rows( ( new FieldVisibility() )->sections( new Zaak( array( 'Einddatum' => $end ) ), $today ), 'aanvraag' );
+it( 'only labels the einddatum as afgerond when the zaak is afgerond', function ( array $data, array $expected ) use ( $today ) {
+	$rows = section_rows( ( new FieldVisibility() )->sections( new Zaak( $data ), $today ), 'aanvraag' );
 
-	expect( $rows )->toHaveKey( $label )->not->toHaveKey( $other );
+	expect( array_values( array_intersect( array_keys( $rows ), array( 'Afgerond op', 'Verwachte einddatum' ) ) ) )->toBe( $expected );
 } )->with(
 	array(
-		'past'   => array( '2025-07-31', 'Afgerond op', 'Verwachte einddatum' ),
-		'today'  => array( '2025-08-01', 'Afgerond op', 'Verwachte einddatum' ),
-		'future' => array( '2025-08-02', 'Verwachte einddatum', 'Afgerond op' ),
+		'future'                => array( array( 'Einddatum' => '2025-08-02' ), array( 'Verwachte einddatum' ) ),
+		'past without decision' => array( array( 'Einddatum' => '2025-07-31' ), array( 'Verwachte einddatum' ) ),
+		'past with decision'    => array( array( 'Einddatum' => '2025-07-31', 'Resultaatdatum' => '2025-06-01' ), array( 'Afgerond op' ) ),
+		'final status'          => array( array( 'Einddatum' => '2025-08-01', 'Actuele_Status' => 'Afgehandeld' ), array( 'Afgerond op' ) ),
+		'final status, future'  => array( array( 'Einddatum' => '2025-08-02', 'Actuele_Status' => 'Ingetrokken' ), array() ),
 	)
 );
 

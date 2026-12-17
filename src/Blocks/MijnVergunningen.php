@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use DateTimeImmutable;
 use OWC\Centric\Entities\Zaak;
+use OWC\MijnVergunningen\Phases\StatusPhaseMapper;
 use OWC\MijnVergunningen\Services\LoggerService;
 use OWC\MijnVergunningen\Services\VergunningenService;
 use Throwable;
@@ -55,8 +56,9 @@ class MijnVergunningen extends Block
 		);
 
 		$per_page = max( 1, (int) ( $attributes['perPage'] ?? 20 ) );
-		$current  = $zaken->filter( fn ( Zaak $zaak ) => ! $zaak->isAfgerond() )->take( $per_page );
-		$finished = $zaken->filter( fn ( Zaak $zaak ) => $zaak->isAfgerond() )->take( $per_page );
+		$mapper   = new StatusPhaseMapper();
+		$current  = $zaken->filter( fn ( Zaak $zaak ) => ! $mapper->is_completed( $zaak ) )->take( $per_page );
+		$finished = $zaken->filter( fn ( Zaak $zaak ) => $mapper->is_completed( $zaak ) )->take( $per_page );
 
 		return owc_mijn_vergunningen_render_view(
 			'owc-mijn-vergunningen-overview',
