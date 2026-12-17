@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-17
+
 ### Added
 
 - Blocks "OWC Mijn Vergunningen" (overview) and "OWC Vergunning" (detail page at /vergunning/{zaaknummer}/).
