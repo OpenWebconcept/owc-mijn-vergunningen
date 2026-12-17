@@ -67,6 +67,18 @@ it( 'hides the procedure, publications and objection fields for a conceptverzoek
 		->and( section_rows( $sections, 'aanvraag' ) )->not->toHaveKey( 'Procedure' );
 } );
 
+it( 'only labels the einddatum as afgerond once it has been reached', function ( string $end, string $label, string $other ) use ( $today ) {
+	$rows = section_rows( ( new FieldVisibility() )->sections( new Zaak( array( 'Einddatum' => $end ) ), $today ), 'aanvraag' );
+
+	expect( $rows )->toHaveKey( $label )->not->toHaveKey( $other );
+} )->with(
+	array(
+		'past'   => array( '2025-07-31', 'Afgerond op', 'Verwachte einddatum' ),
+		'today'  => array( '2025-08-01', 'Afgerond op', 'Verwachte einddatum' ),
+		'future' => array( '2025-08-02', 'Verwachte einddatum', 'Afgerond op' ),
+	)
+);
+
 it( 'shows a warning while a verlenging applies', function () use ( $today ) {
 	$zaak = fixture_zaak( '2025OPA045703' ); // Verlenging AWB from 21 July until 1 September 2025.
 	$rows = section_rows( ( new FieldVisibility() )->sections( $zaak, $today ), 'termijnen' );

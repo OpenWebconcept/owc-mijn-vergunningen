@@ -72,6 +72,8 @@ it( 'derives the phase from the dates for an unknown status, and reports it', fu
 		'decision, bezwaar open'   => array( array( 'Resultaatdatum' => '2025-06-20', 'Einddatum_bezwaartermijn' => '2025-08-01' ), 'bezwaartermijn' ),
 		'decision, bezwaar closed' => array( array( 'Resultaatdatum' => '2025-04-01', 'Einddatum_bezwaartermijn' => '2025-05-13' ), 'afgerond' ),
 		'einddatum'                => array( array( 'Einddatum' => '2025-06-01' ), 'afgerond' ),
+		'einddatum today'          => array( array( 'Einddatum' => '2025-07-01' ), 'afgerond' ),
+		'einddatum in the future'  => array( array( 'Einddatum' => '2025-09-01', 'Verzenddatum_Ontvangstbevestiging' => '2025-05-27' ), 'intake' ),
 	)
 );
 

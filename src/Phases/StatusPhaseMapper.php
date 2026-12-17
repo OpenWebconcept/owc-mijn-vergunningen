@@ -148,7 +148,7 @@ class StatusPhaseMapper
 		$end_of_bezwaar      = $this->date( $zaak, 'Einddatum_bezwaartermijn' );
 		$bezwaar_not_expired = ! $end_of_bezwaar instanceof DateTimeImmutable || $end_of_bezwaar >= $today;
 
-		if ( $this->date( $zaak, 'Einddatum' ) ) {
+		if ( $zaak->isAfgerond( $today ) ) {
 			return $has_bezwaartermijn && $end_of_bezwaar && $end_of_bezwaar >= $today ? PhaseDefinition::BEZWAARTERMIJN : PhaseDefinition::AFGEROND;
 		}
 

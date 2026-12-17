@@ -100,7 +100,7 @@ class FieldVisibility
 		);
 
 		$sections = array(
-			$this->section( 'aanvraag', __( 'Gegevens aanvraag', 'owc-mijn-vergunningen' ), $this->aanvraag_rows( $zaak ) ),
+			$this->section( 'aanvraag', __( 'Gegevens aanvraag', 'owc-mijn-vergunningen' ), $this->aanvraag_rows( $zaak, $today ) ),
 			$this->section( 'termijnen', __( 'Opschorting en verlenging', 'owc-mijn-vergunningen' ), $this->termijn_rows( $zaak, $today ) ),
 			$this->section( 'toetsen', __( 'Toetsen', 'owc-mijn-vergunningen' ), array(), $zaak->adviezen(), 'adviezen' ),
 			$this->section( 'publicaties', __( 'Publicaties', 'owc-mijn-vergunningen' ), $this->publicatie_rows( $zaak ) ),
@@ -142,7 +142,7 @@ class FieldVisibility
 		return false !== filter_var( $url, FILTER_VALIDATE_URL ) && in_array( $scheme, array( 'http', 'https' ), true ) ? $url : '';
 	}
 
-	protected function aanvraag_rows( Zaak $zaak ): array
+	protected function aanvraag_rows( Zaak $zaak, DateTimeImmutable $today ): array
 	{
 		return array(
 			$this->text_row( $zaak, 'Zaaknr', __( 'Zaaknummer', 'owc-mijn-vergunningen' ) ),
@@ -159,7 +159,11 @@ class FieldVisibility
 			$this->date_row( $zaak, 'Startdatum', __( 'Datum aanvraag', 'owc-mijn-vergunningen' ) ),
 			$this->date_row( $zaak, 'Verzenddatum_Ontvangstbevestiging', __( 'Ontvangstbevestiging verstuurd', 'owc-mijn-vergunningen' ) ),
 			$this->text_row( $zaak, 'Actuele_Status', __( 'Status', 'owc-mijn-vergunningen' ), 'status' ),
-			$this->date_row( $zaak, 'Einddatum', __( 'Afgerond op', 'owc-mijn-vergunningen' ) ),
+			$this->date_row(
+				$zaak,
+				'Einddatum',
+				$zaak->isAfgerond( $today ) ? __( 'Afgerond op', 'owc-mijn-vergunningen' ) : __( 'Verwachte einddatum', 'owc-mijn-vergunningen' )
+			),
 		);
 	}
 

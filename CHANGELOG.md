@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- An aanvraag with an Einddatum in the future is no longer shown as afgerond. Requires the matching fix in owc/centric-api.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
