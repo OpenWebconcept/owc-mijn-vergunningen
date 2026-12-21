@@ -12,7 +12,7 @@ declare(strict_types=1);
  * Plugin Name:       OWC | Mijn Vergunningen
  * Plugin URI:        https://github.com/OpenWebconcept/plugin-owc-mijn-vergunningen
  * Description:       Toon vergunningsaanvragen uit Centric CLO (via het Centric Dataplatform) in de Mijn-omgeving.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Author:            Yard | Digital Agency
  * Author URI:        https://www.yard.nl
  * License:           EUPL
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OWC_MIJN_VERGUNNINGEN_VERSION', '0.1.0' );
+define( 'OWC_MIJN_VERGUNNINGEN_VERSION', '0.1.1' );
 define( 'OWC_MIJN_VERGUNNINGEN_FILE', __FILE__ );
 define( 'OWC_MIJN_VERGUNNINGEN_DIR_PATH', plugin_dir_path( OWC_MIJN_VERGUNNINGEN_FILE ) );
 define( 'OWC_MIJN_VERGUNNINGEN_PLUGIN_URL', plugins_url( '/', OWC_MIJN_VERGUNNINGEN_FILE ) );
